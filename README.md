@@ -1,12 +1,13 @@
 # PY-AI
 
-A Python-based AI agent with a terminal-first design. Development starts on Android Termux; the same Python code is designed to run on Windows, macOS, and Linux later.
+A Python-based AI assistant with a terminal-first design. Development starts on Android Termux; the same Python code is designed to run on Windows, macOS, and Linux later.
 
 ## Current status: 0.2.0
 
 - Terminal chat interface
 - Conversation context during the current session
-- AI provider adapter using the OpenAI-compatible chat completions format
+- Groq is preconfigured as the default AI provider
+- OpenAI-compatible chat completions connection
 - No third-party Python dependencies
 - API credentials are read from environment variables and are never saved by PY-AI
 
@@ -26,32 +27,27 @@ Start the terminal app:
 py-ai
 ```
 
-Or run it without installing:
+## Connect the free Groq tier
+
+PY-AI already has the Groq API address and default model configured. It only needs an API key.
+
+Ask a parent or guardian to help check the provider's age requirements and create/configure access if appropriate. Free access has usage limits and can change; it is not unlimited.
+
+In Termux, set the key for the current terminal session:
 
 ```sh
-python -m py_ai
-```
-
-## Connect an AI provider
-
-PY-AI currently supports providers that implement the OpenAI-compatible `/chat/completions` API.
-
-Set these environment variables in the terminal before starting PY-AI:
-
-- `PYAI_API_KEY` — provider API key
-- `PYAI_BASE_URL` — provider API base URL
-- `PYAI_MODEL` — model identifier
-
-Example (replace the values with details from a provider you are authorized to use):
-
-```sh
-export PYAI_API_KEY="your-key"
-export PYAI_BASE_URL="https://provider.example/v1"
-export PYAI_MODEL="model-name"
+export PYAI_API_KEY="your-groq-api-key"
 py-ai
 ```
 
-Do not paste API keys into chat, commit them to GitHub, or share them. Provider usage may have costs or limits; check with a parent or guardian before enabling a paid service.
+You do not need to set `PYAI_BASE_URL` or `PYAI_MODEL` for the default Groq setup. Optional overrides are available:
+
+```sh
+export PYAI_BASE_URL="https://api.groq.com/openai/v1"
+export PYAI_MODEL="openai/gpt-oss-20b"
+```
+
+Never paste an API key into chat, commit it to GitHub, or share it. PY-AI does not save the key. Closing the Termux session clears this temporary environment setting.
 
 ## Commands
 
