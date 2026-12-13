@@ -1,7 +1,7 @@
 """AI provider integration for PY-AI.
 
-Uses only Python's standard library and the OpenAI-compatible chat completions
-API format. Configure it with environment variables; no key is stored in files.
+Groq is the default hosted provider. It uses an OpenAI-compatible API.
+Only Python's standard library is required, and API keys are never saved.
 """
 
 from __future__ import annotations
@@ -12,19 +12,23 @@ import urllib.error
 import urllib.request
 
 
+DEFAULT_BASE_URL = "https://api.groq.com/openai/v1"
+DEFAULT_MODEL = "openai/gpt-oss-20b"
+
+
 class AIError(RuntimeError):
     """A safe, user-readable AI connection error."""
 
 
 def get_reply(messages: list[dict[str, str]]) -> str:
     api_key = os.environ.get("PYAI_API_KEY", "").strip()
-    base_url = os.environ.get("PYAI_BASE_URL", "").strip().rstrip("/")
-    model = os.environ.get("PYAI_MODEL", "").strip()
+    base_url = os.environ.get("PYAI_BASE_URL", DEFAULT_BASE_URL).strip().rstrip("/")
+    model = os.environ.get("PYAI_MODEL", DEFAULT_MODEL).strip()
 
     if not api_key:
         raise AIError(
-            "AI is not connected yet. Set PYAI_API_KEY, PYAI_BASE_URL, "
-            "and PYAI_MODEL for an OpenAI-compatible provider."
+            "Groq is ready, but its API key is missing. "
+            "Set PYAI_API_KEY in Termux, then run py-ai again."
         )
     if not base_url or not model:
         raise AIError(
@@ -57,12 +61,12 @@ def get_reply(messages: list[dict[str, str]]) -> str:
             data = json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         if exc.code in (401, 403):
-            raise AIError("The provider rejected the API key. Check your settings.") from None
+            raise AIError("Groq rejected the API key. Check it and try again.") from None
         if exc.code == 429:
-            raise AIError("The provider rate limit was reached. Try again later.") from None
-        raise AIError(f"Provider returned HTTP {exc.code}.") from None
+            raise AIError("The free usage limit was reached. Try again later.") from None
+        raise AIError(f"AI provider returned HTTP {exc.code}.") from None
     except (urllib.error.URLError, TimeoutError):
-        raise AIError("Could not reach the AI provider. Check your connection and URL.") from None
+        raise AIError("Could not reach the AI provider. Check your internet connection.") from None
     except (UnicodeDecodeError, json.JSONDecodeError):
         raise AIError("The provider returned an unreadable response.") from None
 
