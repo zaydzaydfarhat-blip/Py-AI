@@ -6,8 +6,8 @@ A Python-based AI assistant with a terminal-first design. Development starts on 
 
 - Terminal chat interface
 - Conversation context during the current session
-- Groq is preconfigured as the default AI provider
-- OpenAI-compatible chat completions connection
+- Google Gemini API configured as the default provider
+- Native Gemini REST API connection
 - No third-party Python dependencies
 - API credentials are read from environment variables and are never saved by PY-AI
 
@@ -27,27 +27,32 @@ Start the terminal app:
 py-ai
 ```
 
-## Connect the free Groq tier
+## Gemini provider setup
 
-PY-AI already has the Groq API address and default model configured. It only needs an API key.
+PY-AI defaults to the Gemini model `gemini-3.8-flash`. Gemini offers free usage for eligible models, but quotas, model availability, and account requirements can change. Free access is limited and is not guaranteed to be unlimited.
 
-Ask a parent or guardian to help check the provider's age requirements and create/configure access if appropriate. Free access has usage limits and can change; it is not unlimited.
+A parent or guardian must check Google's current age requirements and terms and handle any account or API-key setup if appropriate. Do not enter a false age or bypass account restrictions. Never share an API key in chat or commit it to GitHub.
 
-In Termux, set the key for the current terminal session:
+When an eligible adult has configured access and decides it is appropriate for this device, set the key in the Termux session:
 
 ```sh
-export PYAI_API_KEY="your-groq-api-key"
+export GEMINI_API_KEY="your-key"
 py-ai
 ```
 
-You do not need to set `PYAI_BASE_URL` or `PYAI_MODEL` for the default Groq setup. Optional overrides are available:
+The key is only read from the environment; PY-AI does not save it. Closing the Termux session clears this temporary setting. Do not paste the key into messages or screenshots.
+
+Optional settings:
 
 ```sh
-export PYAI_BASE_URL="https://api.groq.com/openai/v1"
-export PYAI_MODEL="openai/gpt-oss-20b"
+export PYAI_BASE_URL="https://generativelanguage.googleapis.com/v1beta"
+export PYAI_MODEL="gemini-3.8-flash"
 ```
 
-Never paste an API key into chat, commit it to GitHub, or share it. PY-AI does not save the key. Closing the Termux session clears this temporary environment setting.
+Check Google's official documentation for current models, free-tier limits, privacy terms, and account requirements:
+- https://ai.google.dev/gemini-api/docs
+- https://ai.google.dev/gemini-api/docs/pricing
+- https://aistudio.google.com/
 
 ## Commands
 
